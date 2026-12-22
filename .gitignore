@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

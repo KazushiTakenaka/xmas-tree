@@ -1,0 +1,24 @@
+{
+    "Header": {
+        "Comment": "All values are metric (mm)",
+        "CreationDate": "2026-11-25T23:50:00Z",
+        "GenerationSoftware": {
+            "Application": "Fusion Electronics",
+            "Vendor": "Autodesk",
+            "Version": "9.7.0"
+        },
+        "Part": "Single"
+    },
+    "Overall": {
+        "BoardThickness": 1.57,
+        "LayerNumber": 2,
+        "Name": {
+            "ProjectId": "E003_クリスマスツリー制御基板_Rev4"
+        },
+        "Owner": "計志 武仲 <take.kazushi@gmail.com>",
+        "Size": {
+            "X": 62,
+            "Y": 50
+        }
+    }
+}

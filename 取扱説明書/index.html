@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリスマスツリーの遊び方</title>
+<meta name="claude:search" content="光って歌うクリスマスツリーの取扱説明書。台座の正面にある LIGHT と MUSIC の 2 つのボタンで、光だけ・音だけ・光と音の 3 つのモード、10 種類の光り方、10 曲を切り替える方法を、イラスト中心で説明する。電源の入れ方、電池の交換、困ったときの見方も載せている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a13);--ink:light-dark(#12221a,#e6efe9);--mute:light-dark(#4b5d53,#a9bcb1);--card:light-dark(#f2f6f1,#12261c);--fig:light-dark(#fbfaf6,#16301f);--deep:#0d2b20;--deep2:#143a2b;--red:#d8322f;--gold:#f2b632;--light:#e5b400;--music:#2f7fd8;--line:light-dark(#d5ded7,#244334)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--card)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.2;margin:0 0 8px;font-weight:900}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:900}
+p{max-width:68ch;margin:0 0 10px}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+
+/* はじめの画面 */
+.hero{background:var(--deep);color:#eef6f0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero p{color:#c9dfd0;font-size:18px}
+.big3{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.big3 div{background:var(--deep2);border-radius:14px;padding:12px 18px}
+.big3 b{display:block;font-size:36px;line-height:1.1;color:var(--gold);font-weight:900}
+.big3 span{font-size:14px;color:#c4dccb}
+.hero svg{width:100%;height:auto;display:block}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:#eef6f0;text-decoration:none;border:1px solid #3d6b55;border-radius:999px;padding:6px 14px;font-size:14px}
+.nav a:hover,.nav a:focus-visible{background:#1d4a37;outline:none}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}}
+
+/* 図の入れ物 */
+.fig{background:var(--fig);border-radius:18px;padding:clamp(10px,2vw,20px);margin-top:16px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig.free svg{min-width:0}
+
+/* 早見表 */
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.btn{border-radius:18px;padding:18px;background:var(--fig)}
+.btn header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cap{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-weight:900;font-size:13px;color:#fff;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.cap.l{background:var(--light);color:#222}.cap.m{background:var(--music)}
+.btn header b{font-size:24px;font-weight:900;line-height:1.1}
+.btn header span{display:block;font-size:14px;color:var(--mute)}
+.act{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.act svg{width:96px;height:auto}
+.act b{display:block;font-size:19px;font-weight:900;line-height:1.3}
+.act span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.quick{grid-template-columns:1fr}}
+
+/* モード */
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.mode{background:var(--fig);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.mode svg{width:100%;height:auto;max-height:220px}
+.mode .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:900;margin-right:8px}
+.mode h3{display:flex;align-items:center;font-size:22px;margin-top:6px}
+.sig{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px;color:var(--mute)}
+.dot{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #b9c3bd}
+.beep{font-weight:900;font-size:13px;color:#fff;background:var(--red);border-radius:10px;padding:1px 7px}
+.mode dl{margin:auto 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.mode dt{font-weight:700}.mode dd{margin:0}
+.off{color:var(--mute)}
+@media(max-width:860px){.modes{grid-template-columns:1fr}.mode svg{max-height:180px}}
+
+/* 光り方・曲 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.lc{background:var(--fig);border-radius:16px;padding:14px}
+.strip{display:flex;gap:4px;background:#0c1712;border-radius:999px;padding:8px 10px;margin-bottom:10px}
+.strip i{flex:1;aspect-ratio:1;border-radius:50%;max-width:18px}
+.lc b{font-size:17px;font-weight:900}.lc span{display:block;font-size:14.5px;color:var(--mute)}
+.song{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--fig);border-radius:14px;padding:10px 14px}
+.song .n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-weight:900;font-size:19px;color:#fff}
+.song .x{background:var(--red)}.song .k{background:var(--music)}
+.song b{display:block;font-size:17px;line-height:1.3}.song span{font-size:13.5px;color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* 手順 */
+ol.go{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:s}
+ol.go li{counter-increment:s;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:14px}
+.alt ol.go li{background:var(--bg)}
+ol.go li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff;font-weight:900;font-size:19px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;align-items:start}
+.note{border-left:4px solid var(--red);padding:10px 14px;margin-top:14px;background:light-dark(#fdf0ef,#2a1614);border-radius:0 12px 12px 0}
+
+/* 困ったとき */
+.trouble{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.tr{background:var(--fig);border-radius:16px;padding:16px}
+.tr b{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
+.tr ul{margin:0;padding-left:1.2em}
+.safe{columns:2 300px;column-gap:28px;padding-left:1.2em;margin:12px 0 0}
+.safe li{break-inside:avoid;margin-bottom:6px}
+footer{background:var(--deep);color:#c4dccb;font-size:14px}
+
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- はじめの画面 -->
+<header class="hero band"><div class="in">
+<div>
+<h1>クリスマスツリーの遊び方</h1>
+<p>ツリーが光って、クリスマスの歌や童謡を鳴らします。操作は台座の正面にある 2 つのボタンだけ。<b>ちょんと押すと「次へ」</b>、<b>ぎゅっと押し続けると「切り替え」や「ストップ」</b>です。</p>
+<div class="big3">
+<div><b>2 つ</b><span>ボタン（LIGHT・MUSIC）</span></div>
+<div><b>3 つ</b><span>モード（光・音・光と音）</span></div>
+<div><b>10 曲</b><span>クリスマスの歌と童謡</span></div>
+</div>
+<nav class="nav" aria-label="もくじ">
+<a href="#quick">ボタン早見表</a><a href="#press">押し方</a><a href="#modes">3 つのモード</a><a href="#lights">光り方</a><a href="#songs">曲</a><a href="#power">電源と電池</a><a href="#help">困ったとき</a>
+</nav>
+</div>
+<svg viewBox="0 0 600 560" role="img" aria-label="台座にのったクリスマスツリーを正面から見た絵。台座の正面の上に電源スイッチ、下の左に LIGHT ボタン、右に MUSIC ボタンがある。">
+<defs>
+<linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8f4e"/><stop offset="1" stop-color="#1c6236"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcc3"/><stop offset="1" stop-color="#cdbb98"/></linearGradient>
+</defs>
+<ellipse cx="300" cy="538" rx="210" ry="14" fill="#06180f" opacity=".55"/>
+<!-- ツリー -->
+<polygon points="300,200 130,372 470,372" fill="url(#tg)"/>
+<polygon points="300,120 170,272 430,272" fill="url(#tg)"/>
+<polygon points="300,62 212,172 388,172" fill="url(#tg)"/>
+<g fill="#0f3f22" opacity=".35"><polygon points="300,200 300,372 470,372"/><polygon points="300,120 300,272 430,272"/><polygon points="300,62 300,172 388,172"/></g>
+<rect x="282" y="372" width="36" height="22" fill="#7a5230"/>
+<path d="M300 22l8.8 18 19.8 2.9-14.3 14 3.4 19.7L300 67.3l-17.7 9.3 3.4-19.7-14.3-14 19.8-2.9z" fill="#f2b632" stroke="#c98a12" stroke-width="2"/>
+<g id="garland" fill="none" stroke="#c9a24a" stroke-width="2" opacity=".75"></g>
+<g id="lights"></g>
+<!-- 台座 -->
+<path d="M168 394h264l18 14H150z" fill="#d8c8a6"/>
+<rect x="150" y="408" width="300" height="122" rx="14" fill="url(#bg)" stroke="#a8977a" stroke-width="2"/>
+<!-- 電源スイッチ -->
+<rect x="281" y="420" width="38" height="24" rx="5" fill="#5b5f66"/>
+<line x1="300" y1="432" x2="312" y2="416" stroke="#c7ccd3" stroke-width="5" stroke-linecap="round"/>
+<!-- ボタン -->
+<circle cx="236" cy="482" r="24" fill="#8f8270"/><circle cx="236" cy="479" r="20" fill="#f1e9d8" stroke="#a8977a" stroke-width="2"/>
+<circle cx="364" cy="482" r="24" fill="#8f8270"/><circle cx="364" cy="479" r="20" fill="#f1e9d8" stroke="#a8977a" stroke-width="2"/>
+<rect x="208" y="509" width="56" height="16" rx="8" fill="#e5b400"/><text x="236" y="521.5" text-anchor="middle" font-size="11" font-weight="900" fill="#222">LIGHT</text>
+<rect x="336" y="509" width="56" height="16" rx="8" fill="#2f7fd8"/><text x="364" y="521.5" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">MUSIC</text>
+<!-- 名前 -->
+<g stroke="#9fc3ad" stroke-width="1.5"><line x1="212" y1="482" x2="136" y2="482"/><line x1="388" y1="482" x2="462" y2="482"/><line x1="319" y1="432" x2="462" y2="432"/></g>
+<g font-weight="700" font-size="16" fill="#eef6f0">
+<text x="130" y="478" text-anchor="end">LIGHT</text><text x="130" y="498" text-anchor="end" font-size="13" fill="#c4dccb">光のボタン</text>
+<text x="468" y="478">MUSIC</text><text x="468" y="498" font-size="13" fill="#c4dccb">音のボタン</text>
+<text x="468" y="428">電源</text><text x="468" y="448" font-size="13" fill="#c4dccb">スイッチ</text>
+</g>
+</svg>
+</div></header>
+
+<!-- 早見表 -->
+<section class="band" id="quick"><div class="in">
+<h2>ボタン早見表</h2>
+<p>これだけ覚えれば遊べます。<b>ちょん</b>はすぐ離す押し方、<b>ぎゅっ</b>は押したまま 1 秒ほど待つ押し方です。</p>
+<div class="quick">
+<article class="btn">
+<header><div class="cap l">LIGHT</div><div><b>LIGHT ボタン</b><span>正面から見て左</span></div></header>
+<div class="act"><svg viewBox="0 0 96 60" aria-hidden="true"><rect x="2" y="20" width="92" height="20" rx="10" fill="#0c1712"/><circle cx="14" cy="30" r="5" fill="#d8322f"/><circle cx="28" cy="30" r="5" fill="#f2b632"/><circle cx="42" cy="30" r="5" fill="#2fa35a"/><circle cx="56" cy="30" r="5" fill="#fff6d8"/><circle cx="70" cy="30" r="5" fill="#d8322f"/><circle cx="84" cy="30" r="5" fill="#f2b632"/></svg><div><b>ちょん → 光り方が変わる</b><span>「光と音」のモードでは、曲に合わせた光り方が変わります</span></div></div>
+<div class="act"><svg viewBox="0 0 96 60" aria-hidden="true"><g font-weight="900" font-size="15" text-anchor="middle"><circle cx="16" cy="30" r="13" fill="#0d2b20"/><text x="16" y="35.5" fill="#fff">1</text><circle cx="48" cy="30" r="13" fill="#0d2b20"/><text x="48" y="35.5" fill="#fff">2</text><circle cx="80" cy="30" r="13" fill="#0d2b20"/><text x="80" y="35.5" fill="#fff">3</text></g><g stroke="#7c8f84" stroke-width="2"><line x1="30" y1="30" x2="34" y2="30"/><line x1="62" y1="30" x2="66" y2="30"/></g></svg><div><b>ぎゅっ → モードが変わる</b><span>光だけ → 音だけ → 光と音 → 光だけ … の順</span></div></div>
+</article>
+<article class="btn">
+<header><div class="cap m">MUSIC</div><div><b>MUSIC ボタン</b><span>正面から見て右</span></div></header>
+<div class="act"><svg viewBox="0 0 96 60" aria-hidden="true"><g fill="#2f7fd8"><ellipse cx="22" cy="44" rx="9" ry="7"/><rect x="28" y="12" width="4" height="32"/><path d="M32 12c8 4 14 8 12 18-2-6-6-8-12-9z"/></g><path d="M54 30h26" stroke="#7c8f84" stroke-width="3"/><path d="M74 22l10 8-10 8" fill="none" stroke="#7c8f84" stroke-width="3" stroke-linejoin="round"/></svg><div><b>ちょん → 次の曲</b><span>曲の途中でも、すぐ次の曲が始まります</span></div></div>
+<div class="act"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="48" cy="30" r="24" fill="#d8322f"/><rect x="38" y="19" width="7" height="22" rx="2" fill="#fff"/><rect x="51" y="19" width="7" height="22" rx="2" fill="#fff"/></svg><div><b>ぎゅっ → ストップ</b><span>光も音も止まります。どちらかのボタンを押すと、また動きます</span></div></div>
+</article>
+</div>
+</div></section>
+
+<!-- 押し方 -->
+<section class="band alt" id="press"><div class="in">
+<h2>「ちょん」と「ぎゅっ」の違い</h2>
+<p>同じボタンでも、押す長さで働きが変わります。ぎゅっと押したときは、押し続けて 1 秒たたないうちに動きます。合図（光の点滅や「ピッ」）があったら、指を離してかまいません。</p>
+<div class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="ちょんは押してすぐ離す。0.8 秒より前に離すと「次へ」の働きになる。ぎゅっは押し続ける。0.8 秒たったところで切り替えやストップが動く。">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c8f84"/></marker></defs>
+<!-- ちょん -->
+<g>
+<text x="30" y="44" font-size="26" font-weight="900" fill="currentColor">ちょん</text>
+<text x="30" y="70" font-size="15" fill="currentColor" opacity=".75">押して、すぐ離す</text>
+<circle cx="110" cy="170" r="46" fill="#8f8270"/><circle cx="110" cy="164" r="40" fill="#f1e9d8" stroke="#a8977a" stroke-width="2"/>
+<path d="M92 92c0-12 8-20 18-20s18 8 18 20v52c0 6-4 10-10 10h-16c-6 0-10-4-10-10z" fill="#f4c9a6" stroke="#c98f68" stroke-width="2"/>
+<path d="M98 104h24" stroke="#c98f68" stroke-width="2" stroke-linecap="round"/>
+<rect x="190" y="150" width="240" height="22" rx="11" fill="#dfe6e1"/>
+<rect x="190" y="150" width="70" height="22" rx="11" fill="#2fa35a"/>
+<line x1="350" y1="134" x2="350" y2="190" stroke="#d8322f" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="350" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#d8322f">0.8 秒</text>
+<text x="225" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">ここで離す</text>
+<text x="190" y="262" font-size="20" font-weight="900" fill="currentColor">→「次へ」</text>
+<text x="190" y="290" font-size="15" fill="currentColor" opacity=".75">次の光り方・次の曲</text>
+</g>
+<!-- ぎゅっ -->
+<g transform="translate(450 0)">
+<text x="30" y="44" font-size="26" font-weight="900" fill="currentColor">ぎゅっ</text>
+<text x="30" y="70" font-size="15" fill="currentColor" opacity=".75">押したまま、1 秒ほど待つ</text>
+<circle cx="110" cy="174" r="46" fill="#8f8270"/><circle cx="110" cy="172" r="40" fill="#e3d7bf" stroke="#a8977a" stroke-width="2"/>
+<path d="M92 102c0-12 8-20 18-20s18 8 18 20v52c0 6-4 10-10 10h-16c-6 0-10-4-10-10z" fill="#f4c9a6" stroke="#c98f68" stroke-width="2"/>
+<path d="M98 114h24" stroke="#c98f68" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#c98f68" stroke-width="2" stroke-linecap="round"><line x1="72" y1="128" x2="62" y2="122"/><line x1="148" y1="128" x2="158" y2="122"/><line x1="70" y1="146" x2="58" y2="146"/><line x1="150" y1="146" x2="162" y2="146"/></g>
+<rect x="190" y="150" width="240" height="22" rx="11" fill="#dfe6e1"/>
+<rect x="190" y="150" width="200" height="22" rx="11" fill="#d8322f"/>
+<line x1="350" y1="134" x2="350" y2="190" stroke="#d8322f" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="350" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#d8322f">0.8 秒</text>
+<circle cx="350" cy="161" r="9" fill="#fff" stroke="#d8322f" stroke-width="3"/>
+<text x="350" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">ここで動く</text>
+<text x="190" y="262" font-size="20" font-weight="900" fill="currentColor">→「切り替え」「ストップ」</text>
+<text x="190" y="290" font-size="15" fill="currentColor" opacity=".75">モードを変える・止める</text>
+</g>
+<line x1="450" y1="30" x2="450" y2="300" stroke="#c8d2cb" stroke-width="1.5"/>
+</svg></div>
+</div></section>
+
+<!-- モード -->
+<section class="band" id="modes"><div class="in">
+<h2>3 つのモード</h2>
+<p><b>LIGHT をぎゅっ</b>と押すたびに、1 → 2 → 3 → 1 … の順に変わります。変わったときは、モードの番号の回数だけ合図があるので、今どのモードかがわかります。</p>
+<div class="fig free"><svg viewBox="0 0 900 120" role="img" aria-label="LIGHT ボタンをぎゅっと押すと、1 光だけ、2 音だけ、3 光と音、そして 1 に戻る。">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c8f84"/></marker></defs>
+<g font-weight="900">
+<rect x="30" y="20" width="200" height="56" rx="28" fill="#0d2b20"/><text x="130" y="55" text-anchor="middle" font-size="20" fill="#fff">1 光だけ</text>
+<rect x="350" y="20" width="200" height="56" rx="28" fill="#0d2b20"/><text x="450" y="55" text-anchor="middle" font-size="20" fill="#fff">2 音だけ</text>
+<rect x="670" y="20" width="200" height="56" rx="28" fill="#0d2b20"/><text x="770" y="55" text-anchor="middle" font-size="20" fill="#fff">3 光と音</text>
+</g>
+<g stroke="#7c8f84" stroke-width="2.5" fill="none"><path d="M236 48H344" marker-end="url(#ar2)"/><path d="M556 48H664" marker-end="url(#ar2)"/><path d="M770 78v22H130V82" marker-end="url(#ar2)"/></g>
+<g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="290" y="40">ぎゅっ</text><text x="610" y="40">ぎゅっ</text><text x="450" y="116">ぎゅっ</text></g>
+</svg></div>
+<div class="modes">
+<article class="mode">
+<svg viewBox="0 0 240 200" aria-hidden="true" data-tree="lit"></svg>
+<h3><span class="no">1</span>光だけ</h3>
+<div class="sig">合図：<span class="dot" style="background:#fff6d8"></span> 白く 1 回光る</div>
+<p>ツリーが光ります。音は鳴りません。夜に静かに飾りたいときに。</p>
+<dl><dt>LIGHT ちょん</dt><dd>次の光り方（10 種類）</dd><dt>MUSIC ちょん</dt><dd class="off">何も起きません</dd></dl>
+</article>
+<article class="mode">
+<svg viewBox="0 0 240 200" aria-hidden="true" data-tree="sound"></svg>
+<h3><span class="no">2</span>音だけ</h3>
+<div class="sig">合図：<span class="beep">ピッ</span><span class="beep">ピッ</span> 2 回鳴る</div>
+<p>10 曲を順番に鳴らします。ツリーは光りません。</p>
+<dl><dt>LIGHT ちょん</dt><dd class="off">何も起きません</dd><dt>MUSIC ちょん</dt><dd>次の曲</dd></dl>
+</article>
+<article class="mode">
+<svg viewBox="0 0 240 200" aria-hidden="true" data-tree="both"></svg>
+<h3><span class="no">3</span>光と音</h3>
+<div class="sig">合図：<span class="dot" style="background:#fff6d8"></span><span class="beep">ピッ</span> を 3 回</div>
+<p>曲を鳴らしながら、音に合わせてツリーが光ります。いちばんにぎやかなモードです。</p>
+<dl><dt>LIGHT ちょん</dt><dd>光り方（3 種類）</dd><dt>MUSIC ちょん</dt><dd>次の曲</dd></dl>
+</article>
+</div>
+<div class="note"><b>電源を切っても覚えています。</b>モード・光り方・曲は自動で覚えているので、次に電源を入れたときは前回の続きから始まります。</div>
+</div></section>
+
+<!-- 光り方 -->
+<section class="band alt" id="lights"><div class="in">
+<h2>光り方いろいろ</h2>
+<p>「光だけ」のモードでは 10 種類、「光と音」のモードでは曲に合わせた 3 種類から選べます。どちらも <b>LIGHT をちょん</b>で順番に変わり、最後まで行くと最初に戻ります。</p>
+<h3 style="margin-top:22px">「光だけ」の 10 種類</h3>
+<div class="grid" id="fx"></div>
+<h3 style="margin-top:26px">「光と音」の 3 種類</h3>
+<p>どの光り方でも、曲の最後の音では虹色が広がります。曲と曲の間は、暗めにまたたいて待ちます。</p>
+<div class="grid" id="sync"></div>
+</div></section>
+
+<!-- 曲 -->
+<section class="band" id="songs"><div class="in">
+<h2>入っている 10 曲</h2>
+<p>1 曲終わると、2 秒あけて次の曲が始まります。10 曲目のあとは 1 曲目に戻ります。<b>MUSIC をちょん</b>で、好きな曲まで飛ばせます。</p>
+<div class="legend"><span><i style="background:var(--red)"></i>クリスマスの歌</span><span><i style="background:var(--music)"></i>童謡</span></div>
+<div class="grid" id="songlist"></div>
+</div></section>
+
+<!-- 電源と電池 -->
+<section class="band alt" id="power"><div class="in">
+<h2>電源と電池</h2>
+<div class="two">
+<div>
+<h3>電源の入れ方・切り方</h3>
+<ol class="go">
+<li><div><b>電源スイッチを入れる。</b>台座の正面の上にあるスイッチです。1 秒ほどで、前回のモードで動き始めます。</div></li>
+<li><div><b>少しだけ止めたいときは MUSIC をぎゅっ。</b>光も音も止まります。どちらかのボタンを押せば、また動きます。</div></li>
+<li><div><b>遊び終わったら電源スイッチを切る。</b>止めているだけでも、電池は少しずつ減ります。</div></li>
+</ol>
+<div class="note"><b>電池は 9V 電池（角形）を 1 個使います。</b>光らせていると早く減るので、使わないときはスイッチを切ってください。光が暗くなったり、色がおかしくなったら交換のサインです。</div>
+</div>
+<div>
+<h3>電池の交換</h3>
+<div class="fig free"><svg viewBox="0 0 520 300" role="img" aria-label="台座を裏返して、底のふたのネジを外す。中の 9V 電池をスナップから外して、新しい電池に付け替える。">
+<g transform="translate(20 20)">
+<text x="0" y="16" font-size="16" font-weight="900" fill="currentColor">裏返して、底のふたを外す</text>
+<rect x="0" y="34" width="240" height="150" rx="14" fill="#e9dcc3" stroke="#a8977a" stroke-width="2"/>
+<rect x="18" y="52" width="204" height="114" rx="8" fill="#ddcca9" stroke="#a8977a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="#9aa1a9" stroke="#5b5f66" stroke-width="1.5"><circle cx="34" cy="68" r="8"/><circle cx="206" cy="68" r="8"/><circle cx="34" cy="150" r="8"/><circle cx="206" cy="150" r="8"/></g>
+<g stroke="#5b5f66" stroke-width="2"><line x1="29" y1="68" x2="39" y2="68"/><line x1="201" y1="68" x2="211" y2="68"/><line x1="29" y1="150" x2="39" y2="150"/><line x1="201" y1="150" x2="211" y2="150"/></g>
+<text x="120" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#5d5240">底のふた</text>
+<text x="0" y="212" font-size="14" fill="currentColor" opacity=".8">ネジをドライバーで外します</text>
+</g>
+<path d="M272 110h40" stroke="#7c8f84" stroke-width="3"/><path d="M306 100l12 10-12 10" fill="none" stroke="#7c8f84" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(336 20)">
+<text x="0" y="16" font-size="16" font-weight="900" fill="currentColor">電池を付け替える</text>
+<rect x="30" y="46" width="90" height="150" rx="8" fill="#3b4a5c" stroke="#24303d" stroke-width="2"/>
+<rect x="30" y="80" width="90" height="70" fill="#d8322f"/>
+<text x="75" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">9V</text>
+<rect x="46" y="34" width="20" height="14" rx="3" fill="#c7ccd3" stroke="#7d848d"/><rect x="84" y="34" width="20" height="14" rx="3" fill="#c7ccd3" stroke="#7d848d"/>
+<path d="M56 34c0-26 60-30 60-60" fill="none" stroke="#d8322f" stroke-width="4"/><path d="M94 34c0-20 40-24 44-56" fill="none" stroke="#222" stroke-width="4"/>
+<text x="0" y="230" font-size="14" fill="currentColor" opacity=".8">スナップは一方向にしか</text>
+<text x="0" y="250" font-size="14" fill="currentColor" opacity=".8">はまりません</text>
+</g>
+</svg></div>
+<ol class="go">
+<li><div>電源スイッチを切ります。</div></li>
+<li><div>台座を裏返し、底のふたのネジを外します。</div></li>
+<li><div>古い電池をスナップから外し、新しい 9V 電池に付け替えます。</div></li>
+<li><div>ふたを戻してネジを留め、電源を入れて動くか確かめます。</div></li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<!-- 困ったとき -->
+<section class="band" id="help"><div class="in">
+<h2>困ったときは</h2>
+<div class="trouble">
+<div class="tr"><b>何も動かない</b><ul><li>電源スイッチが入っているか確かめる</li><li>止めているだけかもしれません。どちらかのボタンを押してみる</li><li>電池を新しくする</li></ul></div>
+<div class="tr"><b>光らない</b><ul><li>「音だけ」のモードかもしれません。LIGHT をぎゅっと押してモードを変える</li></ul></div>
+<div class="tr"><b>音が鳴らない</b><ul><li>「光だけ」のモードかもしれません。LIGHT をぎゅっと押してモードを変える</li></ul></div>
+<div class="tr"><b>ボタンを押しても変わらない</b><ul><li>「光だけ」では MUSIC のちょん、「音だけ」では LIGHT のちょんは働きません</li><li>ぎゅっと押すときは、1 秒ほど押し続ける</li></ul></div>
+<div class="tr"><b>光が暗い・色がおかしい</b><ul><li>電池が減っています。新しい 9V 電池に交換する</li></ul></div>
+<div class="tr"><b>おかしな動きをする</b><ul><li>電源スイッチを切って、数秒たってから入れ直す</li></ul></div>
+</div>
+</div></section>
+
+<!-- 注意 -->
+<section class="band alt"><div class="in">
+<h2>安全に使うために</h2>
+<ul class="safe">
+<li>水にぬらさないでください。屋外やお風呂場など、湿気の多い所では使わないでください。</li>
+<li>つけたまま外出したり、寝たりしないでください。使わないときは電源スイッチを切ってください。</li>
+<li>熱い・焦げ臭い・煙が出るなど、いつもと違うときは、すぐに電源を切り、電池を外してください。</li>
+<li>台座の中を開けるのは電池の交換のときだけにして、中の部品にさわらないでください。</li>
+<li>光っている LED を、近くからじっと見つめないでください。</li>
+<li>小さなお子さんが遊ぶときは、大人がそばで見ていてください。電池やネジを口に入れないように気をつけてください。</li>
+<li>長いあいだ使わないときは、電池を外してしまってください。</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="in">メリークリスマス。たくさん光らせて、たくさん歌わせてください。</div></footer>
+
+<script>
+{
+  // ツリーの電飾（はじめの画面）
+  const NS = 'http://www.w3.org/2000/svg';
+  const COLORS = ['#ff4d4d', '#ffd166', '#fff6d8', '#6cc4ff'];
+  const garlands = [[226, 374, 150, 12, 7], [196, 404, 236, 16, 9], [160, 440, 330, 20, 11]];
+  const g = document.getElementById('garland'), L = document.getElementById('lights');
+  let k = 0;
+  for (const [x1, x2, y, sag, n] of garlands) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x1} ${y}Q${(x1 + x2) / 2} ${y + 2 * sag} ${x2} ${y}`);
+    g.appendChild(p);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (x1 + (x2 - x1) * t).toFixed(1));
+      c.setAttribute('cy', (y + sag * 4 * t * (1 - t)).toFixed(1));
+      c.setAttribute('r', '6');
+      c.setAttribute('fill', COLORS[k % COLORS.length]);
+      c.setAttribute('class', 'tw');
+      c.style.animationDelay = `${(k * 0.37) % 2.4}s`;
+      L.appendChild(c);
+      k++;
+    }
+  }
+
+  // モードの小さなツリー
+  const tree = (lit, notes) => {
+    const lights = [[96, 92, 0], [120, 98, 1], [144, 92, 2], [82, 130, 3], [106, 136, 0], [134, 136, 1], [158, 130, 2], [70, 166, 1], [96, 172, 2], [120, 174, 3], [146, 172, 0], [170, 166, 3]];
+    const lc = ['#ff4d4d', '#ffd166', '#fff6d8', '#6cc4ff'];
+    const dots = lights.map(([x, y, c], i) => lit
+      ? `<circle cx="${x}" cy="${y}" r="6" fill="${lc[c]}" class="tw" style="animation-delay:${(i * .41) % 2.4}s"/>`
+      : `<circle cx="${x}" cy="${y}" r="5" fill="#45594d"/>`).join('');
+    const nt = notes ? `<g fill="#2f7fd8"><ellipse cx="198" cy="86" rx="9" ry="7"/><rect x="204" y="52" width="4" height="34"/><path d="M208 52c8 4 14 8 12 18-2-6-6-8-12-9z"/><ellipse cx="214" cy="146" rx="7" ry="5.5"/><rect x="219" y="120" width="3.5" height="26"/></g><g fill="#2f7fd8" opacity=".7"><ellipse cx="28" cy="118" rx="7" ry="5.5"/><rect x="33" y="92" width="3.5" height="26"/></g>` : '';
+    const fill = lit ? '#2f8f4e' : '#28463a';
+    return `<polygon points="120,72 50,184 190,184" fill="${fill}"/><polygon points="120,40 66,126 174,126" fill="${fill}"/><polygon points="120,14 82,78 158,78" fill="${fill}"/><rect x="110" y="184" width="20" height="12" fill="#7a5230"/><path d="M120 2l4 8 9 1.3-6.5 6.3 1.5 9-8-4.2-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="${lit ? '#f2b632' : '#6b7a70'}"/>${dots}${nt}`;
+  };
+  for (const s of document.querySelectorAll('[data-tree]')) {
+    const m = s.dataset.tree;
+    s.innerHTML = tree(m !== 'sound', m !== 'lit');
+  }
+
+  // 光り方のカード（LED テープの見本）
+  const R = '#ff3b3b', G = '#2fd16a', Au = '#ffb020', W = '#fff6d8', K = '#1a2a22';
+  const rainbow = Array.from({length: 12}, (_, i) => `hsl(${i * 30} 95% 55%)`);
+  const fx = [
+    ['Twinkle（またたき）', '赤・緑・金・白が、あちこちでランダムにまたたく', [K, R, K, K, Au, K, W, K, K, G, K, R]],
+    ['Rainbow（虹）', '虹の色がゆっくり流れていく', rainbow],
+    ['Candle（ろうそく）', 'ろうそくの炎のように、暖かい色がゆらゆら', ['#ff8a1f', '#ffb347', '#ff9a2e', '#ffc266', '#ff7a12', '#ffae3d', '#ff9024', '#ffbb55', '#ff8418', '#ffa733', '#ff951f', '#ffc061']],
+    ['Snow（雪）', '青い夜空に、白い雪がきらっと光る', ['#0b1840', '#0b1840', W, '#0b1840', '#0b1840', '#0b1840', '#cfe0ff', '#0b1840', '#0b1840', W, '#0b1840', '#0b1840']],
+    ['Chase（しま模様）', '赤と緑のしま模様が流れていく', [R, R, R, G, G, G, R, R, R, G, G, G]],
+    ['Breath（深呼吸）', '全体がゆっくり明るく暗くなり、ひと呼吸ごとに色が変わる', Array(12).fill('#c83a3a')],
+    ['Meteor（流れ星）', '青白い光が、しっぽを引いてツリーを流れていく', ['#070d1c', '#070d1c', '#10203a', '#22406a', '#4a6fa0', '#8fb0dc', '#c8dcff', '#070d1c', '#070d1c', '#070d1c', '#070d1c', '#070d1c']],
+    ['Wipe（塗り替え）', '赤 → 緑 → 金 → 白 の順に、色が端から入れ替わっていく', [G, G, G, G, G, G, G, R, R, R, R, R]],
+    ['Ornament（オーナメント）', '暖かい白の中に、赤・緑・金の飾り玉がぽつぽつ光る', ['#8a5a22', '#8a5a22', R, '#8a5a22', '#8a5a22', '#8a5a22', G, '#8a5a22', '#8a5a22', '#8a5a22', Au, '#8a5a22']],
+    ['Aurora（オーロラ）', '緑・青・紫の光が、ゆっくりゆらめく', ['#1fbf6a', '#1fb39a', '#1f9fc0', '#2a7fd8', '#4a62d8', '#6a4ad0', '#7a40c8', '#5a58d6', '#2f86d0', '#1fa8b0', '#1fbf80', '#1fc860']],
+  ];
+  const sync = [
+    ['Bar（バー）', '音が鳴るたびに光が伸びる。高い音ほど長く、色は赤・緑・金の順', [R, R, R, R, R, R, R, R, W, K, K, K]],
+    ['Sparkle（きらきら）', '音が鳴るたびに、あちこちがきらめく。低い音は赤、高い音は緑', [K, '#ff6a3b', K, K, '#c9d93b', K, K, '#ff6a3b', K, '#c9d93b', K, K]],
+    ['Pulse（どきどき）', 'ツリー全体が音に合わせて光る。色は音の高さで変わる', Array(12).fill('#e8b52c')],
+  ];
+  const card = ([name, desc, cols]) => `<div class="lc"><div class="strip" aria-hidden="true">${cols.map(c => `<i style="background:${c}"></i>`).join('')}</div><b>${name}</b><span>${desc}</span></div>`;
+  document.getElementById('fx').innerHTML = fx.map(card).join('');
+  document.getElementById('sync').innerHTML = sync.map(card).join('');
+
+  // 曲の一覧
+  const songs = [
+    ['ジングルベル', 'x'], ['おめでとうクリスマス', 'x'], ['きよしこの夜', 'x'], ['もろびとこぞりて', 'x'], ['ひいらぎかざろう', 'x'],
+    ['きらきら星', 'k'], ['かえるの合唱', 'k'], ['ちょうちょう', 'k'], ['メリーさんのひつじ', 'k'], ['ロンドン橋', 'k'],
+  ];
+  document.getElementById('songlist').innerHTML = songs.map(([t, c], i) =>
+    `<div class="song"><div class="n ${c}">${i + 1}</div><div><b>${t}</b><span>${c === 'x' ? 'クリスマスの歌' : '童謡'}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>

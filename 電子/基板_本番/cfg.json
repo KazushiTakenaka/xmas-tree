@@ -1,0 +1,64 @@
+{
+ "board": [
+  62,
+  50
+ ],
+ "pkg_files": [
+  "C:/Users/takek/AppData/Local/Temp/claude/b7a5a04eddf5bea5/30a30894-f446-4a74-bf1a-5d3424e9e86c/scratchpad/E001_r2.sch"
+ ],
+ "width": {
+  "default": 0.25,
+  "power": 0.8
+ },
+ "via": {
+  "default": [
+   0.6,
+   0.3
+  ],
+  "power": [
+   0.8,
+   0.4
+  ]
+ },
+ "via_cost": {
+  "default": 500,
+  "power": 1000
+ },
+ "ep_tie": [],
+ "body_ics": [
+  "U4",
+  "U7",
+  "U1",
+  "U2",
+  "U3",
+  "U6"
+ ],
+ "late_fanout": [],
+ "keepouts": [
+  [
+   0,
+   0,
+   7.8,
+   7.8
+  ],
+  [
+   54.2,
+   0,
+   62,
+   7.8
+  ],
+  [
+   0,
+   42.2,
+   7.8,
+   50
+  ],
+  [
+   54.2,
+   42.2,
+   62,
+   50
+  ]
+ ],
+ "ignore_wires": []
+}

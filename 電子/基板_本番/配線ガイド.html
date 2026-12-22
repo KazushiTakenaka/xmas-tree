@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E001 配線ガイド</title>
+<meta name="claude:search" content="クリスマスツリー制御基板 E001 に、電池・電源スイッチ・LED テープ・外付けボタンの線をつなぐための図解ガイド。基板のどのコネクタに何を挿すか、JST XH コネクタの部品と圧着のしかた、1 番ピンの見分け方、初めて電気を入れる順番を、緑の基板の絵と配線図で説明する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a13);--ink:light-dark(#12221a,#e6efe9);--mute:light-dark(#4b5d53,#a9bcb1);--card:light-dark(#f2f6f1,#12261c);--line:light-dark(#d5ded7,#244334);--pcb:#0d2b20;--acc:#d9731a;--acc2:light-dark(#b45a0c,#f29a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--pcb);color:#eef6f0}
+.hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.hero p{margin:0;max-width:62ch;color:#c4dccb}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 8px;font-weight:900}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch}
+svg{display:block;max-width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.hero figcaption{color:#a9c7b3}
+.big{margin-top:22px;overflow-x:auto}
+.big svg{min-width:640px;width:100%}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);background:#0a2219;border-top:1px solid #1d4433}
+.nav a{flex:none;color:#d9efe0;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:#143a2b}
+.nav a:hover,.nav a:focus-visible{background:var(--acc);color:#fff;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card ul{margin:8px 0 0;padding-left:1.2em}
+.card li{margin:3px 0}
+.tag{display:inline-block;background:var(--pcb);color:#fff;border-radius:6px;padding:1px 9px;font-weight:700;margin-right:6px}
+.note{border-left:4px solid var(--acc);padding:6px 12px;margin-top:10px;background:light-dark(#fff4e8,#2a1d10);border-radius:0 8px 8px 0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.steps .card{padding:14px}
+.steps b{color:var(--acc2)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.num{font-size:52px;font-weight:900;line-height:1;color:var(--acc2)}
+ol.go{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;counter-reset:s}
+ol.go li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:14px}
+ol.go li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pcb);color:#fff;font-weight:900;font-size:20px}
+.mute{color:var(--mute);font-size:14px}
+.w{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.h{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.sv text{font-family:"Zen Kaku Gothic New",sans-serif}
+.cc{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="in">
+<h1>E001 基板の配線ガイド</h1>
+<p>外につなぐ線は 4 本です。電池（J1）、電源スイッチ（J2）、LED テープ（J5）、外付けボタン（J7）。どれも白い JST XH コネクタで、1 番ピンは四角いパッドです。</p>
+
+<figure class="big">
+<svg class="sv" viewBox="0 0 1000 760" role="img" aria-label="基板の上から見た図。下の辺に左から J2 電源スイッチ、J1 電池、J5 LED テープ。左の辺に J7 外付けボタン、右の辺に USB-C。それぞれから線が外の部品へ伸びている。">
+<defs>
+<pattern id="holes" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#6e4f22"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd28a"/></marker>
+</defs>
+
+<!-- 基板（mm 座標、上が ESP32 側） -->
+<g transform="translate(250 110) scale(8)">
+<rect x="0" y="0" width="62" height="50" rx="1.2" fill="#1d6e43" stroke="#9fd8ae" stroke-width=".25"/>
+<g fill="#0d2b20" stroke="#c9a34f" stroke-width=".7">
+<circle cx="4" cy="4" r="1.8"/><circle cx="58" cy="4" r="1.8"/><circle cx="4" cy="46" r="1.8"/><circle cx="58" cy="46" r="1.8"/>
+</g>
+<!-- ESP32 -->
+<rect x="22" y="-6.75" width="18" height="25.5" rx=".4" fill="#1a1a1d"/>
+<path d="M24 -1V-5.5H26V-2H28V-5.5H30V-2H32V-5.5H34V-2H36V-5.5H38V-1" fill="none" stroke="#c9a34f" stroke-width=".35"/>
+<rect x="23.2" y="0" width="15.6" height="17.6" rx=".3" fill="#b8bec6" stroke="#8a9099" stroke-width=".15"/>
+<text x="31" y="9.5" font-size="1.7" fill="#3a3f46" text-anchor="middle" font-weight="700">ESP32</text>
+<!-- 部品いろいろ -->
+<circle cx="31" cy="39" r="4" fill="#24324f" stroke="#6f7fa8" stroke-width=".25"/><text x="31" y="39.6" font-size="1.4" fill="#cfd8f0" text-anchor="middle">C1</text>
+<circle cx="41.5" cy="39" r="4" fill="#24324f" stroke="#6f7fa8" stroke-width=".25"/><text x="41.5" y="39.6" font-size="1.4" fill="#cfd8f0" text-anchor="middle">C19</text>
+<rect x="31" y="30.7" width="3" height="1.6" fill="#222"/><rect x="31" y="23.7" width="3" height="1.6" fill="#222"/>
+<rect x="43.85" y="6.9" width="5.3" height="7.2" fill="#222"/>
+<rect x="11.5" y="39" width="3" height="2" fill="#222"/>
+<rect x="21.3" y="39.2" width="4.4" height="2.6" fill="#2a2a2a"/><rect x="21.3" y="39.2" width=".8" height="2.6" fill="#ccc"/>
+<!-- J4 -->
+<rect x="3.88" y="15.53" width="15.24" height="2.54" fill="#1b1b1b"/>
+<rect x="4.65" y="16.3" width="1" height="1" fill="#d4a64a"/>
+<g fill="#d4a64a"><circle cx="7.69" cy="16.8" r=".5"/><circle cx="10.23" cy="16.8" r=".5"/><circle cx="12.77" cy="16.8" r=".5"/><circle cx="15.31" cy="16.8" r=".5"/><circle cx="17.85" cy="16.8" r=".5"/></g>
+<text x="11.5" y="20" font-size="1.3" fill="#fff" text-anchor="middle">J4 拡張（今は空き）</text>
+<!-- SW1 SW2 -->
+<rect x="8.5" y="8.2" width="6" height="6" fill="#2b2b2b" stroke="#888" stroke-width=".15"/><circle cx="11.5" cy="11.2" r="1.8" fill="#4a4a4a"/>
+<text x="11.5" y="7.4" font-size="1.3" fill="#fff" text-anchor="middle">RESET</text>
+<rect x="42.5" y="19" width="6" height="6" fill="#2b2b2b" stroke="#888" stroke-width=".15"/><circle cx="45.5" cy="22" r="1.8" fill="#4a4a4a"/>
+<text x="45.5" y="18.3" font-size="1.3" fill="#fff" text-anchor="middle">BOOT</text>
+<!-- BZ1 -->
+<circle cx="12.5" cy="28.5" r="6" fill="#161616" stroke="#444" stroke-width=".2"/><circle cx="12.5" cy="28.5" r="1" fill="#000"/>
+<text x="12.5" y="32.6" font-size="1.3" fill="#bbb" text-anchor="middle">ブザー</text>
+<!-- J7 -->
+<rect x=".425" y="20.55" width="5.75" height="9.9" fill="#f3efe4" stroke="#b9b39f" stroke-width=".15"/>
+<rect x="2.6" y="27.3" width="1.4" height="1.4" fill="#d4a64a"/><circle cx="3.3" cy="25.5" r=".7" fill="#d4a64a"/><circle cx="3.3" cy="23" r=".7" fill="#d4a64a"/>
+<text x="3.3" y="21.9" font-size="1.1" fill="#333" text-anchor="middle" font-weight="700">J7</text>
+<!-- J2 J1 J5 -->
+<rect x="19.3" y="43.725" width="7.4" height="5.75" fill="#f3efe4" stroke="#b9b39f" stroke-width=".15"/>
+<rect x="21.05" y="45.9" width="1.4" height="1.4" fill="#d4a64a"/><circle cx="24.25" cy="46.6" r=".7" fill="#d4a64a"/>
+<text x="23" y="45.2" font-size="1.2" fill="#333" text-anchor="middle" font-weight="700">J2</text>
+<rect x="27.8" y="43.725" width="7.4" height="5.75" fill="#f3efe4" stroke="#b9b39f" stroke-width=".15"/>
+<rect x="29.55" y="45.9" width="1.4" height="1.4" fill="#d4a64a"/><circle cx="32.75" cy="46.6" r=".7" fill="#d4a64a"/>
+<text x="31.5" y="45.2" font-size="1.2" fill="#333" text-anchor="middle" font-weight="700">J1</text>
+<rect x="36.55" y="43.725" width="9.9" height="5.75" fill="#f3efe4" stroke="#b9b39f" stroke-width=".15"/>
+<rect x="38.3" y="45.9" width="1.4" height="1.4" fill="#d4a64a"/><circle cx="41.5" cy="46.6" r=".7" fill="#d4a64a"/><circle cx="44" cy="46.6" r=".7" fill="#d4a64a"/>
+<text x="41.5" y="45.2" font-size="1.2" fill="#333" text-anchor="middle" font-weight="700">J5</text>
+<!-- J3 USB-C -->
+<rect x="55.4" y="18.5" width="7.4" height="9" rx=".8" fill="#c3c8cf" stroke="#7d838b" stroke-width=".15"/>
+<rect x="61" y="20" width="1.4" height="6" rx=".6" fill="#333"/>
+<text x="58" y="17.6" font-size="1.3" fill="#fff" text-anchor="middle">J3</text>
+</g>
+
+<!-- 基板の中の電池＋（J1 1 番 = J2 1 番） -->
+<path d="M492 492V502H424V492" fill="none" stroke="#ffd28a" stroke-width="2" stroke-dasharray="4 3"/>
+
+<text x="582" y="80" font-size="14" fill="#c4dccb">ESP32 のアンテナ（この向きで見る）</text>
+
+<!-- 1番ピンの説明 -->
+<text x="250" y="570" font-size="14" fill="#ffd28a" font-weight="700">四角いパッド＝1 番ピン</text>
+<line x1="330" y1="556" x2="417" y2="489" stroke="#ffd28a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- J2 → スイッチ -->
+<path class="w" stroke="#e03131" d="M424 483V598"/>
+<path class="w" stroke="#f5c518" d="M444 483V598"/>
+<g fill="#d4a64a"><rect x="401" y="594" width="6" height="12"/><rect x="421" y="594" width="6" height="12"/><rect x="441" y="594" width="6" height="12"/></g>
+<rect x="384" y="605" width="80" height="40" rx="5" fill="#2f2f33" stroke="#777"/>
+<rect x="412" y="616" width="22" height="16" rx="2" fill="#ddd"/>
+<text x="374" y="626" font-size="15" fill="#fff" text-anchor="end" font-weight="700">電源スイッチ</text>
+<text x="374" y="646" font-size="12.5" fill="#c4dccb" text-anchor="end">真ん中と端の足を使う</text>
+
+<!-- J1 → 電池 -->
+<path class="w" stroke="#e03131" d="M492 483V592"/>
+<path class="w" stroke="#1b1b1b" d="M512 483V592"/>
+<rect x="486" y="590" width="32" height="16" rx="3" fill="#222" stroke="#777"/>
+<rect x="474" y="612" width="60" height="118" rx="6" fill="#3b3b3f" stroke="#8a8a8a"/>
+<rect x="474" y="612" width="60" height="22" rx="6" fill="#77777d"/>
+<text x="504" y="672" font-size="22" fill="#fff" text-anchor="middle" font-weight="900">9V</text>
+<text x="504" y="696" font-size="13" fill="#ddd" text-anchor="middle">電池</text>
+
+<!-- J5 → LED テープ -->
+<path class="w" stroke="#1b1b1b" d="M602 483V600H664"/>
+<path class="w" stroke="#2fa84f" d="M582 483V620H664"/>
+<path class="w" stroke="#e03131" d="M562 483V640H664"/>
+<rect x="662" y="588" width="320" height="64" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<g fill="#d4a64a"><rect x="664" y="594" width="14" height="12"/><rect x="664" y="614" width="14" height="12"/><rect x="664" y="634" width="14" height="12"/></g>
+<g font-size="11" fill="#333" font-weight="700"><text x="683" y="604">GND</text><text x="683" y="624">DIN</text><text x="683" y="644">5V</text></g>
+<g fill="#fff" stroke="#999"><rect x="735" y="609" width="22" height="22"/><rect x="805" y="609" width="22" height="22"/><rect x="875" y="609" width="22" height="22"/><rect x="945" y="609" width="22" height="22"/></g>
+<g fill="#ffe08a"><circle cx="746" cy="620" r="6"/><circle cx="816" cy="620" r="6"/><circle cx="886" cy="620" r="6"/><circle cx="956" cy="620" r="6"/></g>
+<g fill="#999"><path d="M776 600l8 4-8 4z"/><path d="M846 600l8 4-8 4z"/><path d="M916 600l8 4-8 4z"/></g>
+<text x="664" y="576" font-size="15" fill="#fff" font-weight="700">LED テープ（WS2812B）</text>
+<text x="664" y="674" font-size="12.5" fill="#c4dccb">入口（DIN・矢印の根元）側につなぐ</text>
+
+<!-- J7 → ボタン -->
+<rect x="30" y="212" width="186" height="200" rx="4" fill="#c79a58"/>
+<rect x="30" y="212" width="186" height="200" rx="4" fill="url(#holes)"/>
+<text x="123" y="200" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">外付けボタン（ユニバーサル基板）</text>
+<g fill="#222"><rect x="92" y="252" width="36" height="36" rx="3"/><rect x="92" y="352" width="36" height="36" rx="3"/></g>
+<g fill="#555"><circle cx="110" cy="270" r="10"/><circle cx="110" cy="370" r="10"/></g>
+<g fill="#d4a64a"><circle cx="92" cy="252" r="3.5"/><circle cx="128" cy="252" r="3.5"/><circle cx="92" cy="288" r="3.5"/><circle cx="128" cy="288" r="3.5"/><circle cx="92" cy="352" r="3.5"/><circle cx="128" cy="352" r="3.5"/><circle cx="92" cy="388" r="3.5"/><circle cx="128" cy="388" r="3.5"/></g>
+<path class="w" stroke="#f5c518" d="M276 334H150V388H128"/>
+<path class="w" stroke="#2f6fdf" d="M276 314H160V288H128"/>
+<path class="w" stroke="#1b1b1b" d="M276 294H200V236H70V352H92M70 252H92"/>
+<g font-size="12.5" fill="#1b1b1b" font-weight="700" text-anchor="middle"><text x="110" y="306">MUSIC</text><text x="110" y="405">LIGHT</text></g>
+
+<!-- USB -->
+<rect x="748" y="286" width="40" height="16" rx="4" fill="#c3c8cf"/>
+<path d="M788 294H860" stroke="#ddd" stroke-width="6" fill="none"/>
+<rect x="860" y="255" width="120" height="78" rx="6" fill="#163d2c" stroke="#9fd8ae"/>
+<text x="920" y="299" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">パソコン</text>
+<text x="920" y="356" font-size="12.5" fill="#c4dccb" text-anchor="middle">USB-C：書き込み・給電</text>
+</svg>
+<figcaption>ESP32 のアンテナが上にはみ出す向きで見た図。座標は基板データ（board_planned.json）どおり。点線は基板の中の配線で、J1 と J2 の 1 番ピンはどちらも電池の＋につながっています。電池の＋はスイッチを通ってから回路に入ります。</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="nav" aria-label="ページ内リンク">
+<a href="#cables">4 本の線</a><a href="#xh">XH コネクタ</a><a href="#crimp">圧着の手順</a><a href="#pin1">1 番ピンの見分け方</a><a href="#power">電気を入れる順番</a>
+</nav>
+
+<section id="cables" class="band">
+<div class="in">
+<h2>作る線は 4 本、どれも白い XH コネクタ</h2>
+<p>左がケーブル側の白いケース（ハウジング）を差し込み口から見た図、右がつなぐ先です。電線の色は一例です。</p>
+
+<div class="grid">
+
+<article class="card">
+<h3><span class="tag">J1</span>電池の線（XHP-2）</h3>
+<svg class="sv cc" viewBox="0 0 560 180" role="img" aria-label="J1 の 1 番ピンを赤で電池の＋へ、2 番ピンを黒で電池の−へ">
+<rect x="30" y="40" width="56" height="100" rx="4" fill="#f3efe4" stroke="currentColor" stroke-opacity=".5"/>
+<rect x="47" y="59" width="22" height="22" fill="#d4a64a"/><rect x="47" y="99" width="22" height="22" fill="#ccc"/>
+<g font-size="16" font-weight="900" fill="currentColor" text-anchor="middle"><text x="16" y="76">1</text><text x="16" y="116">2</text></g>
+<path class="w" stroke="#e03131" d="M86 70H372"/><path class="w" stroke="#1b1b1b" d="M86 110H372"/>
+<g font-size="14" fill="currentColor"><text x="100" y="62">1　電池の＋（赤）</text><text x="100" y="102">2　電池の−・GND（黒）</text></g>
+<rect x="370" y="58" width="30" height="64" rx="4" fill="#222"/>
+<rect x="402" y="44" width="138" height="92" rx="7" fill="#3b3b3f"/>
+<text x="471" y="98" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">9V</text>
+<text x="30" y="166" font-size="13" fill="currentColor" opacity=".75">金色の穴＝1 番（基板の四角いパッドの側）</text>
+</svg>
+<ul>
+<li>006P の電池スナップか、単3 ×6 本の電池ボックス（長持ちするのでおすすめ）。</li>
+<li>＋−を逆にしても D1 が止めるので壊れません（そのまま動かないだけ）。</li>
+<li>電線は AWG22（0.3sq）。</li>
+</ul>
+</article>
+
+<article class="card">
+<h3><span class="tag">J2</span>電源スイッチの線（XHP-2）</h3>
+<svg class="sv cc" viewBox="0 0 560 180" role="img" aria-label="J2 の 1 番をスイッチの真ん中の足へ、2 番を端の足へ。もう一方の端の足は使わない">
+<rect x="30" y="40" width="56" height="100" rx="4" fill="#f3efe4" stroke="currentColor" stroke-opacity=".5"/>
+<rect x="47" y="59" width="22" height="22" fill="#d4a64a"/><rect x="47" y="99" width="22" height="22" fill="#ccc"/>
+<g font-size="16" font-weight="900" fill="currentColor" text-anchor="middle"><text x="16" y="76">1</text><text x="16" y="116">2</text></g>
+<path class="w" stroke="#e03131" d="M86 70H330V90H392"/><path class="w" stroke="#f5c518" d="M86 110H392"/>
+<g font-size="14" fill="currentColor"><text x="100" y="62">1　電池の＋（赤）</text><text x="100" y="130">2　スイッチを通った＋（黄）</text></g>
+<g fill="#d4a64a"><rect x="388" y="66" width="16" height="8"/><rect x="388" y="86" width="16" height="8"/><rect x="388" y="106" width="16" height="8"/></g>
+<rect x="404" y="50" width="120" height="80" rx="6" fill="#2f2f33"/>
+<rect x="450" y="72" width="30" height="36" rx="3" fill="#ddd"/>
+<g font-size="12.5" fill="currentColor"><text x="404" y="44">端（使わない）</text><text x="404" y="150">真ん中＝共通 ／ 下＝端</text></g>
+</svg>
+<ul>
+<li>電池の＋をスイッチまで行って戻らせる線。スイッチに向きはないので、1 と 2 は逆でもかまいません。</li>
+<li>スイッチは DC 2A 以上のもの。電線は AWG22。</li>
+<li>スイッチが切れていても、USB を挿せば USB から給電されて動きます。</li>
+</ul>
+</article>
+
+<article class="card">
+<h3><span class="tag">J5</span>LED テープの線（XHP-3）</h3>
+<svg class="sv cc" viewBox="0 0 560 200" role="img" aria-label="J5 の 1 番を赤で 5V、2 番を緑で DIN、3 番を黒で GND。テープの入口側につなぐ">
+<rect x="30" y="40" width="56" height="140" rx="4" fill="#f3efe4" stroke="currentColor" stroke-opacity=".5"/>
+<rect x="47" y="59" width="22" height="22" fill="#d4a64a"/><rect x="47" y="99" width="22" height="22" fill="#ccc"/><rect x="47" y="139" width="22" height="22" fill="#ccc"/>
+<g font-size="16" font-weight="900" fill="currentColor" text-anchor="middle"><text x="16" y="76">1</text><text x="16" y="116">2</text><text x="16" y="156">3</text></g>
+<path class="w" stroke="#e03131" d="M86 70H402"/><path class="w" stroke="#2fa84f" d="M86 110H402"/><path class="w" stroke="#1b1b1b" d="M86 150H402"/>
+<g font-size="14" fill="currentColor"><text x="100" y="62">1　+5V（赤）</text><text x="100" y="102">2　データ DIN（緑）</text><text x="100" y="142">3　GND（黒）</text></g>
+<rect x="400" y="44" width="148" height="132" rx="4" fill="#f4f4f4" stroke="#bbb"/>
+<g fill="#d4a64a"><rect x="402" y="63" width="16" height="14"/><rect x="402" y="103" width="16" height="14"/><rect x="402" y="143" width="16" height="14"/></g>
+<g font-size="12" fill="#333" font-weight="700"><text x="423" y="75">5V</text><text x="423" y="115">DIN</text><text x="423" y="155">GND</text></g>
+<rect x="490" y="96" width="30" height="30" fill="#fff" stroke="#999"/><circle cx="505" cy="111" r="8" fill="#ffe08a"/>
+<path d="M465 60l12 6-12 6z" fill="#999"/><path d="M520 60l12 6-12 6z" fill="#999"/>
+</svg>
+<ul>
+<li>テープの<b>入口側</b>（DIN と書いてある側、矢印の根元）につなぎます。逆の端では光りません。</li>
+<li>テープの電線の色はメーカーで違うので、印刷された文字で合わせます。</li>
+<li>テープに付いてくるコネクタ（たいてい JST SM）は XH と合いません。切って XH を付け直すか、変換線を作ります。</li>
+<li>端から別に出ている太い赤・白の線は、30 個までなら不要。先を絶縁しておきます。</li>
+</ul>
+</article>
+
+<article class="card">
+<h3><span class="tag">J7</span>外付けボタンの線（XHP-3）</h3>
+<svg class="sv cc" viewBox="0 0 560 215" role="img" aria-label="J7 の 1 番を黄で LIGHT ボタン、2 番を青で MUSIC ボタン、3 番を黒で両方のボタンのもう片方の足へ。対角の足を使う">
+<rect x="30" y="40" width="56" height="140" rx="4" fill="#f3efe4" stroke="currentColor" stroke-opacity=".5"/>
+<rect x="47" y="59" width="22" height="22" fill="#d4a64a"/><rect x="47" y="99" width="22" height="22" fill="#ccc"/><rect x="47" y="139" width="22" height="22" fill="#ccc"/>
+<g font-size="16" font-weight="900" fill="currentColor" text-anchor="middle"><text x="16" y="76">1</text><text x="16" y="116">2</text><text x="16" y="156">3</text></g>
+<g fill="#222"><rect x="412" y="52" width="36" height="36" rx="3"/><rect x="412" y="132" width="36" height="36" rx="3"/></g>
+<g fill="#555"><circle cx="430" cy="70" r="10"/><circle cx="430" cy="150" r="10"/></g>
+<g fill="#d4a64a"><circle cx="412" cy="52" r="4"/><circle cx="448" cy="52" r="4"/><circle cx="412" cy="88" r="4"/><circle cx="448" cy="88" r="4"/><circle cx="412" cy="132" r="4"/><circle cx="448" cy="132" r="4"/><circle cx="412" cy="168" r="4"/><circle cx="448" cy="168" r="4"/></g>
+<path class="w" stroke="#f5c518" d="M86 70H360V52H412"/>
+<path class="w" stroke="#2f6fdf" d="M86 110H370V132H412"/>
+<path class="w" stroke="#1b1b1b" d="M86 150H340V198H490V88H448M490 168H448"/>
+<g font-size="14" fill="currentColor"><text x="100" y="62">1　LIGHT（黄）</text><text x="100" y="102">2　MUSIC（青）</text><text x="100" y="142">3　GND・共通（黒）</text></g>
+<g font-size="12.5" fill="currentColor" font-weight="700"><text x="456" y="44">LIGHT</text><text x="456" y="125">MUSIC</text></g>
+</svg>
+<ul>
+<li>4 本足のタクトスイッチは<b>対角の 2 本</b>を使うと確実（隣の足どうしは中でつながっていることがある）。</li>
+<li>押すと GND に落ちる回路。抵抗は基板側にあるので、ボタン側の部品はいりません。</li>
+<li>電線は AWG24〜26 で十分。</li>
+</ul>
+</article>
+
+</div>
+<p class="mute">J4（拡張ピンヘッダ）は今は何もつなぎません。J3（USB-C）は市販のケーブルを挿すだけです。</p>
+</div>
+</section>
+
+<section id="xh" class="band" style="background:var(--card)">
+<div class="in">
+<h2>XH コネクタは 3 つの部品でできている</h2>
+<p>電線の先に金属の端子（コンタクト）をかしめ、白いケース（ハウジング）に差し込み、基板のヘッダに挿します。形が非対称なので、逆向きには挿さりません。1 ピンあたり 3A まで流せます。</p>
+<figure>
+<div style="overflow-x:auto">
+<svg class="sv cc" viewBox="0 0 780 250" role="img" aria-label="電線にコンタクトをかしめ、ハウジングに差し込み、基板のヘッダに挿す流れ" style="min-width:560px;width:100%">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
+<!-- コンタクト -->
+<path class="w" stroke="#e03131" d="M20 120H92"/>
+<rect x="90" y="110" width="22" height="20" rx="3" fill="#d9b25b" stroke="#8c6a22"/>
+<rect x="115" y="113" width="20" height="14" rx="3" fill="#e3c06a" stroke="#8c6a22"/>
+<rect x="137" y="106" width="48" height="28" fill="#e8c977" stroke="#8c6a22"/>
+<path d="M150 106l14-10v10z" fill="#e8c977" stroke="#8c6a22"/>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="101" y="152">被覆</text><text x="125" y="152">芯線</text><text x="164" y="90">爪</text></g>
+<text x="100" y="200" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">コンタクト</text>
+<text x="100" y="220" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">SXH-001T-P0.6</text>
+<text x="100" y="238" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">電線の先にかしめる</text>
+<line x1="200" y1="120" x2="250" y2="120" stroke="var(--acc)" stroke-width="3" marker-end="url(#a2)"/>
+<!-- ハウジング -->
+<rect x="265" y="82" width="140" height="76" rx="4" fill="#f3efe4" stroke="#a39d88"/>
+<g fill="#666"><rect x="282" y="104" width="24" height="24"/><rect x="323" y="104" width="24" height="24"/><rect x="364" y="104" width="24" height="24"/></g>
+<g fill="#a39d88"><rect x="286" y="86" width="16" height="10"/><rect x="327" y="86" width="16" height="10"/><rect x="368" y="86" width="16" height="10"/></g>
+<text x="420" y="94" font-size="12" fill="currentColor">窓</text>
+<text x="335" y="200" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">ハウジング</text>
+<text x="335" y="220" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">XHP-2 ／ XHP-3</text>
+<text x="335" y="238" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">ケーブル側の白いケース</text>
+<line x1="450" y1="120" x2="500" y2="120" stroke="var(--acc)" stroke-width="3" marker-end="url(#a2)"/>
+<!-- ヘッダ -->
+<rect x="515" y="160" width="230" height="14" fill="#1d6e43"/>
+<path d="M545 160V96H715V160H703V108H557V160Z" fill="#f3efe4" stroke="#a39d88"/>
+<g fill="#d4a64a"><rect x="585" y="112" width="6" height="66"/><rect x="627" y="112" width="6" height="66"/><rect x="669" y="112" width="6" height="66"/></g>
+<text x="630" y="200" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">ヘッダ（基板側）</text>
+<text x="630" y="220" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">B2B-XH-A ／ B3B-XH-A</text>
+<text x="630" y="238" font-size="13" fill="currentColor" text-anchor="middle" opacity=".8">もう実装済み</text>
+</svg>
+</div>
+<figcaption>2 ピンが J1・J2、3 ピンが J5・J7。ピンの間隔は 2.5mm で、ブレッドボードの 2.54mm とは別物です。</figcaption>
+</figure>
+
+<div class="kv">
+<div class="card"><h3>そのほかのコネクタ</h3>
+<p style="margin:0"><b>ピンヘッダ（J4・2.54mm）</b>：ブレッドボード用のジャンパ線をそのまま挿せる。今は空き。<br><b>USB-C（J3）</b>：書き込み・通信・USB からの給電。</p></div>
+<div class="card"><h3>コンタクトは予備なし</h3>
+<div class="num">10 / 10</div>
+<p style="margin:6px 0 0">1 台分の手持ちは 10 個、必要なのは 2+2+3+3＝10 個。圧着は失敗しやすいので、SXH-001T-P0.6 を多めに買い足しておくと安心です。</p></div>
+</div>
+</div>
+</section>
+
+<section id="crimp" class="band">
+<div class="in">
+<h2>圧着は 5 ステップ</h2>
+<p>圧着ペンチは XH 用の溝があるもの（エンジニア PA-09、HOZAN P-707 など）を使います。電線のもう一方の端（電池スナップ・スイッチ・ボタン）ははんだ付けし、熱収縮チューブで覆います。</p>
+<div class="steps">
+
+<div class="card"><svg class="sv cc" viewBox="0 0 200 110" role="img" aria-label="被覆を約 2mm むく">
+<rect x="10" y="45" width="120" height="20" rx="10" fill="#e03131"/><rect x="128" y="50" width="30" height="10" fill="#d08a3c"/>
+<path d="M128 80H158M128 74V86M158 74V86" stroke="currentColor" stroke-width="1.5"/><text x="143" y="102" font-size="13" fill="currentColor" text-anchor="middle">約 2mm</text>
+</svg><p><b>1</b>　被覆を約 2mm むく。芯線はねじっておく。</p></div>
+
+<div class="card"><svg class="sv cc" viewBox="0 0 200 110" role="img" aria-label="圧着ペンチの XH 用の溝にコンタクトを置く">
+<path d="M20 20L90 48H190V62H90L20 90Z" fill="#7b828c"/><rect x="100" y="45" width="60" height="20" fill="#e8c977" stroke="#8c6a22"/>
+<path class="w" stroke="#e03131" d="M100 55H70"/>
+<text x="130" y="95" font-size="13" fill="currentColor" text-anchor="middle">XH 用の溝</text>
+</svg><p><b>2</b>　コンタクトを圧着ペンチの溝に置き、電線を差し込む。</p></div>
+
+<div class="card"><svg class="sv cc" viewBox="0 0 200 110" role="img" aria-label="先の爪で芯線を、後ろの爪で被覆をかしめる">
+<path class="w" stroke="#e03131" d="M10 55H62"/>
+<path d="M60 44h26l4 11-4 11H60z" fill="#d9b25b" stroke="#8c6a22"/><path d="M92 47h22l3 8-3 8H92z" fill="#e3c06a" stroke="#8c6a22"/><rect x="119" y="43" width="60" height="24" fill="#e8c977" stroke="#8c6a22"/>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="73" y="90">被覆</text><text x="104" y="90">芯線</text></g>
+</svg><p><b>3</b>　にぎって、芯線と被覆の 2 か所をかしめる。</p></div>
+
+<div class="card"><svg class="sv cc" viewBox="0 0 200 110" role="img" aria-label="コンタクトの爪を窓の側に向けてハウジングに押し込む">
+<rect x="120" y="25" width="70" height="60" rx="3" fill="#f3efe4" stroke="#a39d88"/><rect x="140" y="25" width="20" height="10" fill="#a39d88"/>
+<path class="w" stroke="#e03131" d="M10 55H50"/><rect x="50" y="45" width="55" height="20" fill="#e8c977" stroke="#8c6a22"/><path d="M80 45l12-8v8z" fill="#e8c977" stroke="#8c6a22"/>
+<path d="M108 55H118" stroke="var(--acc)" stroke-width="3"/><text x="155" y="104" font-size="13" fill="currentColor" text-anchor="middle">カチッ</text><text x="150" y="18" font-size="12" fill="currentColor" text-anchor="middle">窓</text>
+</svg><p><b>4</b>　爪を<b>窓のある面</b>に向けて、カチッと鳴るまで押し込む。</p></div>
+
+<div class="card"><svg class="sv cc" viewBox="0 0 200 110" role="img" aria-label="電線を軽く引いて抜けないか確かめる">
+<rect x="120" y="25" width="70" height="60" rx="3" fill="#f3efe4" stroke="#a39d88"/>
+<path class="w" stroke="#e03131" d="M40 55H140"/>
+<path d="M60 40H15" stroke="var(--acc)" stroke-width="3"/><path d="M15 40l10-6v12z" fill="var(--acc)"/>
+<text x="60" y="90" font-size="13" fill="currentColor" text-anchor="middle">軽く引く</text>
+</svg><p><b>5</b>　電線を軽く引いて、抜けないことを確かめる。</p></div>
+
+</div>
+</div>
+</section>
+
+<section id="pin1" class="band" style="background:var(--card)">
+<div class="in">
+<div class="grid" style="margin-top:0;align-items:center">
+<div>
+<h2>1 番ピンは「空のケースで印」</h2>
+<p>電線を入れる前に、空のハウジングを基板のコネクタに挿してみます。四角いパッドの真上に来た穴にペンで印を付けると、そこが 1 番です。</p>
+<p>基板の上の位置：下の辺の J2・J1・J5 は<b>左端</b>、左の辺の J7 は<b>下側</b>が 1 番です（ESP32 のアンテナを上にして見たとき）。</p>
+</div>
+<figure>
+<svg class="sv cc" viewBox="0 0 420 230" role="img" aria-label="基板の XH ヘッダに空のハウジングを挿し、四角いパッドの上の穴に印を付ける">
+<rect x="20" y="150" width="380" height="60" rx="4" fill="#1d6e43"/>
+<rect x="90" y="176" width="16" height="16" fill="#d4a64a"/><circle cx="168" cy="184" r="8" fill="#d4a64a"/><circle cx="238" cy="184" r="8" fill="#d4a64a"/>
+<text x="98" y="226" font-size="13" fill="currentColor" text-anchor="middle">四角いパッド</text>
+<rect x="60" y="40" width="210" height="90" rx="5" fill="#f3efe4" stroke="#a39d88"/>
+<g fill="#666"><rect x="86" y="70" width="24" height="24"/><rect x="156" y="70" width="24" height="24"/><rect x="226" y="70" width="24" height="24"/></g>
+<circle cx="98" cy="56" r="7" fill="var(--acc)"/>
+<path d="M98 132V170" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="290" y="62" font-size="15" font-weight="700" fill="currentColor">ここに印＝1 番</text>
+<path d="M286 58H110" stroke="currentColor" stroke-width="1.2"/>
+</svg>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="power" class="band">
+<div class="in">
+<h2>初めて電気を入れるときは、USB から順番に</h2>
+<ol class="go">
+<li><div><b>USB だけ挿す</b>（電池・LED はまだ）。ESP32 が認識されること、3.3V が出ていることを確かめて、プログラムを書き込む。LED 用の 5V はプログラムが IO27 で入れるまで出ないのが正常。</div></li>
+<li><div><b>電池とスイッチをつなぐ</b>。スイッチで入り切りできることを確かめる。</div></li>
+<li><div><b>ボタンをつなぐ</b>。LIGHT・MUSIC が反応するか確かめる。</div></li>
+<li><div><b>最後に LED テープ</b>。最初はプログラムで明るさを低めにしておく。</div></li>
+</ol>
+<p class="note">ケーブルの長さは、ケース（台座）に入れたときの位置で決まります。少し余裕を持たせて作ってください。</p>
+</div>
+</section>
+
+<script>
+{
+  for (const p of document.querySelectorAll('svg .w')) {
+    const h = p.cloneNode(false);
+    h.setAttribute('class', 'h');
+    p.parentNode.insertBefore(h, p);
+  }
+}
+</script>
+</body>
+</html>
