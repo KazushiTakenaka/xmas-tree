@@ -8,7 +8,7 @@
 - 外付けのボタン 2 個（LIGHT / MUSIC）で操作。設定は電源を切っても残る
 - 電源は 9V 電池か USB-C（単 4 電池 4 本用の底蓋もある）
 
-使い方は [取扱説明書](取扱説明書/index.html) を見てください。
+使い方は **[取扱説明書（Web ページ）](https://kazushitakenaka.github.io/xmas-tree/取扱説明書/)** を見てください。
 
 ![回路図 1 枚目](電子/回路図_本番/sheet1.png)
 
@@ -22,7 +22,7 @@
 | `電子/回路図_本番/` | 回路図（Fusion Electronics / EAGLE 形式 .sch）とネットリスト・BOM → [README](電子/回路図_本番/README.md) |
 | `電子/基板_本番/` | 基板（.brd、62×50mm・2 層）とコネクタの説明 → [README](電子/基板_本番/README.md) |
 | `電子/発注/` | ガーバー、JLCPCB 実装用の BOM・CPL、秋月の注文リスト → [README](電子/発注/README.md) |
-| `取扱説明書/` | 取扱説明書（HTML） |
+| `取扱説明書/` | 取扱説明書（HTML）→ [Web ページで開く](https://kazushitakenaka.github.io/xmas-tree/取扱説明書/) |
 
 ## 3D プリント部品
 
@@ -58,3 +58,7 @@ pio device monitor      # 115200bps
 
 ライブラリ（FastLED）は最初のビルドで自動で入る。LED の数・明るさ・音量は `firmware/include/config.h` で変える。
 くわしくは [firmware/README.md](firmware/README.md)。
+
+## ライセンス
+
+[MIT License](LICENSE)。ケースのデータ・回路図・基板・プログラムのどれも、自由に使って、改造して、配ってかまいません。
