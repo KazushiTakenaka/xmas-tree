@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """クリスマスツリー 角型台座・底蓋の共通ヘルパー（Fusion 内部で実行する）。"""
-import sys, json, math
-SKILL = r'C:\Users\takek\.claude\skills\fusion-design\scripts'
+import os, sys, json, math
+# Mac・Windows 共通：ホームフォルダの ~/.claude/skills にあるスキルを使う
+SKILL = os.path.join(os.path.expanduser('~'), '.claude', 'skills', 'fusion-design', 'scripts')
 if SKILL not in sys.path:
     sys.path.insert(0, SKILL)
 import adsk.core, adsk.fusion
